@@ -251,7 +251,6 @@ button:hover {
 
     <input type="tel" id="telefono" placeholder="Número de teléfono">
 
-    <input type="email" id="correo" placeholder="Correo electrónico">
 
     <h3>Género</h3>
     <div class="opciones-registro">
@@ -473,7 +472,7 @@ function registrar() {
     const nombre = document.getElementById("nombreUsuario").value.trim();
     const control = document.getElementById("numeroControl").value.trim();
     const telefono = document.getElementById("telefono").value.trim();
-    const correo = document.getElementById("correo").value.trim();
+    
     const semestre = document.getElementById("semestre").value;
     const grupo = document.getElementById("grupo").value;
     const carrera = document.getElementById("carrera").value;
@@ -482,7 +481,7 @@ function registrar() {
         'input[name="genero"]:checked'
     );
 
-    if (!nombre || !control || !telefono || !correo ||
+    if (!nombre || !control || !telefono||
         !semestre || !grupo || !carrera || !genero) {
         alert("Completa todos los campos.");
         return;
@@ -491,8 +490,7 @@ function registrar() {
     usuario = {
         nombre,
         control,
-        telefono,
-        correo,
+        telefono,0
         semestre,
         grupo,
         carrera,
@@ -1036,7 +1034,6 @@ function cerrarSesion() {
     document.getElementById("nombreUsuario").value = "";
     document.getElementById("numeroControl").value = "";
     document.getElementById("telefono").value = "";
-    document.getElementById("correo").value = "";
     document.getElementById("semestre").value = "";
     document.getElementById("grupo").value = "";
     document.getElementById("carrera").value = "";
