@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TecnoComunidad</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 15px;
+    font-family: Arial, sans-serif;
+    background: #e3f2fd;
+    color: #222;
+}
+
+body.dark {
+    background: #121212;
+    color: white;
+}
+
+.contenedor {
+    max-width: 900px;
+    margin: auto;
+}
+
+.seccion {
+    background: white;
+    color: #222;
+    padding: 22px;
+    border-radius: 15px;
+    margin: 15px auto;
+    box-shadow: 0 3px 10px #999;
+}
+
+.dark .seccion {
+    background: #252525;
+    color: white;
+}
+
+h1, h2, h3 {
+    text-align: center;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #aaa;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 16px;
+    margin: 5px;
+    background: #1976d2;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #0d47a1;
+}
+
+.oculto {
+    display: none !important;
+}
+
+.logo {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 5px;
+}
+
+.subtitulo {
+    text-align: center;
+    color: #607d8b;
+}
+
+.dark .subtitulo {
+    color: #ccc;
+}
+
+.menu-principal {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.tarjeta-menu {
+    min-height: 125px;
+    background: #e3f2fd;
+    color: #174b78;
+    border: 2px solid #90caf9;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.dark .tarjeta-menu {
+    background: #333;
+    color: white;
+    border-color: #555;
+}
+
+.icono-menu {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 8px;
+}
+
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.encabezado button {
+    font-size: 20px;
+}
+
+.opciones-registro {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.opciones-registro label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.opciones-registro input {
+    width: auto;
+}
+
+.actividad {
+    border: 1px solid #90caf9;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.actividad img {
+    width: 120px;
+    max-height: 120px;
+    object-fit: cover;
+    margin: 5px;
+    border-radius: 8px;
+}
+
+.actividad.completada {
+    border-color: #4caf50;
+    opacity: .75;
+}
+
+.actividad p {
+    margin: 7px 0;
+}
+
+.estado {
+    color: #388e3c;
+    font-weight: bold;
+}
+
+.etiqueta {
+    display: inline-block;
+    padding: 5px 9px;
+    background: #e3f2fd;
+    color: #174b78;
+    border-radius: 6px;
+    margin: 5px 0;
+}
+
+.dark .etiqueta {
+    background: #37474f;
+    color: white;
+}
+
+.botones-actividad {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.btn-eliminar {
+    background: #d32f2f;
+}
+
+.btn-completar {
+    background: #388e3c;
+}
+
+.btn-regresar {
+    background: #607d8b;
+}
+
+.separador {
+    border: 0;
+    border-top: 1px solid #ccc;
+    margin: 20px 0;
+}
+
+@media(max-width: 550px) {
+    body {
+        padding: 8px;
+    }
+
+    .seccion {
+        padding: 15px;
+    }
+
+    .menu-principal {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .tarjeta-menu {
+        min-height: 110px;
+        font-size: 15px;
+    }
+
+    .icono-menu {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="contenedor">
+
+<section id="registro" class="seccion">
+    <div class="logo">📖</div>
+    <h1>Registro de usuario</h1>
+    <p class="subtitulo">Bienvenido a TecnoComunidad</p>
+
+    <input type="text" id="nombreUsuario" placeholder="Nombre completo">
+
+    <input type="text" id="numeroControl" placeholder="Número de control">
+
+    <input type="tel" id="telefono" placeholder="Número de teléfono">
+
+    <input type="email" id="correo" placeholder="Correo electrónico">
+
+    <h3>Género</h3>
+    <div class="opciones-registro">
+        <label><input type="radio" name="genero" value="Hombre"> Hombre</label>
+        <label><input type="radio" name="genero" value="Mujer"> Mujer</label>
+    </div>
+
+    <h3>Semestre</h3>
+    <select id="semestre">
+        <option value="">Selecciona tu semestre</option>
+        <option value="1 y 2 semestre">1 y 2 semestre</option>
+        <option value="3 y 4 semestre">3 y 4 semestre</option>
+        <option value="5 y 6 semestre">5 y 6 semestre</option>
+    </select>
+
+    <h3>Grupo</h3>
+    <select id="grupo">
+        <option value="">Selecciona tu grupo</option>
+        <option>A</option>
+        <option>B</option>
+        <option>C</option>
+        <option>D</option>
+    </select>
+
+    <h3>Carrera técnica</h3>
+    <select id="carrera">
+        <option value="">Selecciona tu carrera</option>
+        <option>Programación</option>
+        <option>Mantenimiento</option>
+    </select>
+
+    <button onclick="registrar()" style="width:100%">
+        Registrarse
+    </button>
+</section>
+<section id="inicio" class="seccion oculto">
+
+    <div class="encabezado">
+        <h1>📖 TecnoComunidad</h1>
+
+        <div>
+            <button onclick="mostrarNotificaciones()" title="Notificaciones">
+                🔔
+            </button>
+
+            <button onclick="cambiarTema()" title="Cambiar tema">
+                🌙
+            </button>
+        </div>
+    </div>
+
+    <h2 id="saludo"></h2>
+    <p class="subtitulo">Organiza tus actividades escolares</p>
+
+    <div class="menu-principal">
+        <button class="tarjeta-menu" onclick="mostrarMaterias('Tareas')">
+            <span class="icono-menu">📝</span>
+            Tareas
+        </button>
+
+        <button class="tarjeta-menu" onclick="mostrarMaterias('Trabajos del aula')">
+            <span class="icono-menu">📚</span>
+            Trabajos del aula
+        </button>
+
+        <button class="tarjeta-menu" onclick="mostrarMaterias('Proyectos')">
+            <span class="icono-menu">💻</span>
+            Proyectos
+        </button>
+
+        <button class="tarjeta-menu" onclick="mostrarNotificaciones()">
+            <span class="icono-menu">🔔</span>
+            Notificaciones
+        </button>
+    </div>
+
+    <button onclick="mostrarBusqueda()" style="width:100%">
+        🔎 Buscar actividad
+    </button>
+
+    <button onclick="cerrarSesion()" style="width:100%">
+        Cerrar sesión
+    </button>
+</section>
+
+<section id="materias" class="seccion oculto">
+
+    <div class="encabezado">
+        <button onclick="volverInicio()">⬅</button>
+        <h2 id="tituloMaterias">Materias</h2>
+        <span>📚</span>
+    </div>
+
+    <div id="listaMaterias" class="menu-principal"></div>
+
+    <button onclick="volverInicio()" class="btn-regresar" style="width:100%">
+        Regresar al menú
+    </button>
+</section>
+
+<section id="formulario" class="seccion oculto">
+
+    <div class="encabezado">
+        <button onclick="volverMaterias()">⬅</button>
+        <h2 id="tituloFormulario"></h2>
+    </div>
+
+    <label>Nombre de la actividad:</label>
+    <input type="text" id="nombreActividad" placeholder="Nombre de la actividad">
+
+    <label>Descripción:</label>
+    <textarea id="descripcion" placeholder="Descripción de la actividad"></textarea>
+
+    <div id="fechasTareasProyectos">
+
+        <label>Fecha en que se subió la tarea o proyecto:</label>
+        <input type="date" id="fechaSubidaActividad">
+
+        <label>Fecha de recordatorio:</label>
+        <input type="date" id="fechaRecordatorio">
+
+        <label>Fecha de entrega:</label>
+        <input type="date" id="fechaEntrega">
+
+    </div>
+
+    <div id="fechaTrabajoAula" class="oculto">
+
+        <label>Fecha en que se realizó el trabajo del aula:</label>
+        <input type="date" id="fechaRealizacion">
+
+    </div>
+
+    <label>Adjuntar imágenes:</label>
+    <input type="file" id="imagenes" accept="image/*" multiple>
+
+    <div id="vistaImagenes"></div>
+
+    <button onclick="agregarActividad()" style="width:100%">
+        Guardar
+    </button>
+
+    <h3>Actividades registradas</h3>
+    <ul id="listaActividades"></ul>
+</section>
+
+<section id="notificaciones" class="seccion oculto">
+
+    <div class="encabezado">
+        <button onclick="volverInicio()">⬅</button>
+        <h2>🔔 Notificaciones</h2>
+    </div>
+
+    <ul id="listaNotificaciones"></ul>
+
+    <button onclick="volverInicio()" class="btn-regresar" style="width:100%">
+        Regresar
+    </button>
+</section>
+
+<section id="busqueda" class="seccion oculto">
+
+    <div class="encabezado">
+        <button onclick="volverInicio()">⬅</button>
+        <h2>Buscar actividades</h2>
+    </div>
+
+    <input type="text" id="buscarTexto"
+    placeholder="Escribe el nombre de la actividad"
+    oninput="buscarActividad()">
+
+    <ul id="resultadosBusqueda"></ul>
+
+    <button onclick="volverInicio()" class="btn-regresar" style="width:100%">
+        Regresar
+    </button>
+</section>
+
+</div>
+<script>
+let usuario = JSON.parse(
+    localStorage.getItem("usuarioEscolar") || "null"
+);
+
+let actividades = JSON.parse(
+    localStorage.getItem("actividadesEscolares") || "[]"
+);
+
+let tipoActual = "";
+let materiaActual = "";
+let imagenesSeleccionadas = [];
+
+const materias = [
+    { nombre: "Matemáticas", imagen: "📐" },
+    { nombre: "Historia", imagen: "📜" },
+    { nombre: "Especialidad Módulo 1", imagen: "💻" },
+    { nombre: "Especialidad Módulo 2", imagen: "🖥️" },
+    { nombre: "Humanidades", imagen: "📖" },
+    { nombre: "Inglés", imagen: "🌎" }
+];
+
+function guardarDatos() {
+    localStorage.setItem(
+        "actividadesEscolares",
+        JSON.stringify(actividades)
+    );
+}
+
+function mostrar(id) {
+    document.querySelectorAll(".contenedor > section")
+        .forEach(seccion => {
+            seccion.classList.add("oculto");
+        });
+
+    document.getElementById(id).classList.remove("oculto");
+}
+
+function registrar() {
+    const nombre = document.getElementById("nombreUsuario").value.trim();
+    const control = document.getElementById("numeroControl").value.trim();
+    const telefono = document.getElementById("telefono").value.trim();
+    const correo = document.getElementById("correo").value.trim();
+    const semestre = document.getElementById("semestre").value;
+    const grupo = document.getElementById("grupo").value;
+    const carrera = document.getElementById("carrera").value;
+
+    const genero = document.querySelector(
+        'input[name="genero"]:checked'
+    );
+
+    if (!nombre || !control || !telefono || !correo ||
+        !semestre || !grupo || !carrera || !genero) {
+        alert("Completa todos los campos.");
+        return;
+    }
+
+    usuario = {
+        nombre,
+        control,
+        telefono,
+        correo,
+        semestre,
+        grupo,
+        carrera,
+        genero: genero.value
+    };
+
+    localStorage.setItem(
+        "usuarioEscolar",
+        JSON.stringify(usuario)
+    );
+
+    iniciarAplicacion();
+}
+
+function iniciarAplicacion() {
+    if (!usuario) {
+        mostrar("registro");
+        return;
+    }
+
+    document.getElementById("saludo").textContent =
+        "¡Bienvenido/a, " + usuario.nombre + "!";
+
+    mostrar("inicio");
+}
+
+function mostrarMaterias(tipo) {
+    tipoActual = tipo;
+
+    document.getElementById("tituloMaterias").textContent = tipoActual;
+
+    const contenedor = document.getElementById("listaMaterias");
+    contenedor.innerHTML = "";
+
+    materias.forEach(materia => {
+        const boton = document.createElement("button");
+
+        boton.className = "tarjeta-menu";
+
+        boton.innerHTML = `
+            <span class="icono-menu">${materia.imagen}</span>
+            ${materia.nombre}
+        `;
+
+        boton.onclick = () => seleccionarMateria(materia.nombre);
+
+        contenedor.appendChild(boton);
+    });
+
+    mostrar("materias");
+}
+
+function seleccionarMateria(materia) {
+    materiaActual = materia;
+
+    document.getElementById("tituloFormulario").textContent =
+        materiaActual;
+
+    const esTrabajoAula = tipoActual === "Trabajos del aula";
+
+    document.getElementById("fechasTareasProyectos")
+        .classList.toggle("oculto", esTrabajoAula);
+
+    document.getElementById("fechaTrabajoAula")
+        .classList.toggle("oculto", !esTrabajoAula);
+
+    document.getElementById("nombreActividad").value = "";
+    document.getElementById("descripcion").value = "";
+
+    document.getElementById("fechaSubidaActividad").value = "";
+    document.getElementById("fechaRecordatorio").value = "";
+    document.getElementById("fechaEntrega").value = "";
+    document.getElementById("fechaRealizacion").value = "";
+
+    document.getElementById("imagenes").value = "";
+    document.getElementById("vistaImagenes").innerHTML = "";
+
+    imagenesSeleccionadas = [];
+
+    actualizarListaActividades();
+    mostrar("formulario");
+}
+document.getElementById("imagenes").addEventListener(
+    "change",
+    async function() {
+        imagenesSeleccionadas = [];
+
+        const vista = document.getElementById("vistaImagenes");
+        vista.innerHTML = "";
+
+        for (const archivo of this.files) {
+            if (!archivo.type.startsWith("image/")) continue;
+
+            try {
+                const imagen = await reducirImagen(archivo);
+
+                imagenesSeleccionadas.push(imagen);
+
+                const img = document.createElement("img");
+                img.src = imagen;
+                img.style.width = "120px";
+                img.style.margin = "5px";
+                img.style.borderRadius = "8px";
+
+                vista.appendChild(img);
+            } catch (error) {
+                alert("No se pudo cargar una de las imágenes.");
+            }
+        }
+    }
+);
+
+function reducirImagen(archivo) {
+    return new Promise((resolve, reject) => {
+        const lector = new FileReader();
+
+        lector.onload = evento => {
+            const imagen = new Image();
+
+            imagen.onload = () => {
+                const canvas = document.createElement("canvas");
+                const maximo = 800;
+
+                let ancho = imagen.width;
+                let alto = imagen.height;
+
+                if (ancho > maximo || alto > maximo) {
+                    const escala = Math.min(
+                        maximo / ancho,
+                        maximo / alto
+                    );
+
+                    ancho *= escala;
+                    alto *= escala;
+                }
+
+                canvas.width = ancho;
+                canvas.height = alto;
+
+                canvas.getContext("2d").drawImage(
+                    imagen, 0, 0, ancho, alto
+                );
+
+                resolve(canvas.toDataURL("image/jpeg", 0.65));
+            };
+
+            imagen.onerror = reject;
+            imagen.src = evento.target.result;
+        };
+
+        lector.onerror = reject;
+        lector.readAsDataURL(archivo);
+    });
+}
+
+function agregarActividad() {
+    const nombre = document.getElementById("nombreActividad")
+        .value.trim();
+
+    const descripcion = document.getElementById("descripcion")
+        .value.trim();
+
+    if (!nombre) {
+        alert("Escribe el nombre de la actividad.");
+        return;
+    }
+
+    const nuevaActividad = {
+        id: Date.now(),
+        nombre: nombre,
+        descripcion: descripcion,
+        tipo: tipoActual,
+        materia: materiaActual,
+        fechaSubida: "",
+        recordatorio: "",
+        entrega: "",
+        fechaRealizacion: "",
+        imagenes: imagenesSeleccionadas,
+        completada: false
+    };
+
+    if (tipoActual === "Trabajos del aula") {
+
+        nuevaActividad.fechaRealizacion =
+            document.getElementById("fechaRealizacion").value;
+
+        if (!nuevaActividad.fechaRealizacion) {
+            alert("Selecciona la fecha en que se realizó el trabajo del aula.");
+            return;
+        }
+
+    } else {
+
+        nuevaActividad.fechaSubida =
+            document.getElementById("fechaSubidaActividad").value;
+
+        nuevaActividad.recordatorio =
+            document.getElementById("fechaRecordatorio").value;
+
+        nuevaActividad.entrega =
+            document.getElementById("fechaEntrega").value;
+
+        if (!nuevaActividad.fechaSubida ||
+            !nuevaActividad.recordatorio ||
+            !nuevaActividad.entrega) {
+            alert("Completa la fecha de subida, el recordatorio y la fecha de entrega.");
+            return;
+        }
+
+        if (nuevaActividad.entrega < nuevaActividad.fechaSubida) {
+            alert("La fecha de entrega no puede ser anterior a la fecha de subida.");
+            return;
+        }
+    }
+
+    actividades.push(nuevaActividad);
+
+    try {
+        guardarDatos();
+    } catch (error) {
+        actividades.pop();
+        alert("No se pudo guardar. Intenta adjuntar menos imágenes.");
+        return;
+    }
+
+    actualizarListaActividades();
+    mostrarNotificaciones();
+
+    document.getElementById("nombreActividad").value = "";
+    document.getElementById("descripcion").value = "";
+    document.getElementById("fechaSubidaActividad").value = "";
+    document.getElementById("fechaRecordatorio").value = "";
+    document.getElementById("fechaEntrega").value = "";
+    document.getElementById("fechaRealizacion").value = "";
+    document.getElementById("imagenes").value = "";
+    document.getElementById("vistaImagenes").innerHTML = "";
+
+    imagenesSeleccionadas = [];
+
+    alert("Actividad guardada correctamente.");
+}
+function formatearFecha(fecha) {
+    if (!fecha) return "No especificada";
+
+    const partes = fecha.split("-");
+    return `${partes[2]}/${partes[1]}/${partes[0]}`;
+}
+
+function actualizarListaActividades() {
+    const lista = document.getElementById("listaActividades");
+    lista.innerHTML = "";
+
+    const filtradas = actividades.filter(a =>
+        a.tipo === tipoActual &&
+        a.materia === materiaActual
+    );
+
+    if (filtradas.length === 0) {
+        const li = document.createElement("li");
+        li.textContent = "Todavía no tienes actividades registradas.";
+        lista.appendChild(li);
+        return;
+    }
+
+    filtradas.forEach(a => {
+        const li = document.createElement("li");
+        li.className = "actividad";
+
+        if (a.completada) {
+            li.classList.add("completada");
+        }
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = a.nombre;
+        li.appendChild(titulo);
+
+        const tipo = document.createElement("span");
+        tipo.className = "etiqueta";
+        tipo.textContent = a.tipo;
+        li.appendChild(tipo);
+
+        const descripcion = document.createElement("p");
+        descripcion.textContent =
+            a.descripcion || "Sin descripción";
+        li.appendChild(descripcion);
+
+        if (a.tipo === "Trabajos del aula") {
+            const fecha = document.createElement("p");
+            fecha.textContent =
+                "📅 Fecha de realización: " +
+                formatearFecha(a.fechaRealizacion);
+
+            li.appendChild(fecha);
+        } else {
+            const subida = document.createElement("p");
+            subida.textContent =
+                "📤 Fecha en que se subió: " +
+                formatearFecha(a.fechaSubida);
+
+            const recordatorio = document.createElement("p");
+            recordatorio.textContent =
+                "🔔 Fecha de recordatorio: " +
+                formatearFecha(a.recordatorio);
+
+            const entrega = document.createElement("p");
+            entrega.textContent =
+                "📌 Fecha de entrega: " +
+                formatearFecha(a.entrega);
+
+            li.appendChild(subida);
+            li.appendChild(recordatorio);
+            li.appendChild(entrega);
+        }
+
+        if (Array.isArray(a.imagenes)) {
+            a.imagenes.forEach(imagen => {
+                const img = document.createElement("img");
+                img.src = imagen;
+                img.alt = "Imagen de la actividad";
+                li.appendChild(img);
+            });
+        }
+
+        if (a.completada) {
+            const estado = document.createElement("p");
+            estado.className = "estado";
+            estado.textContent = "✓ Actividad completada";
+            li.appendChild(estado);
+ }
+
+        const botones = document.createElement("div");
+        botones.className = "botones-actividad";
+
+        const completar = document.createElement("button");
+        completar.className = "btn-completar";
+        completar.textContent = a.completada
+            ? "Marcar pendiente"
+            : "Completar";
+
+        completar.onclick = () => cambiarEstado(a.id);
+
+        const eliminar = document.createElement("button");
+        eliminar.className = "btn-eliminar";
+        eliminar.textContent = "Eliminar";
+        eliminar.onclick = () => eliminarActividad(a.id);
+
+        botones.appendChild(completar);
+        botones.appendChild(eliminar);
+
+        li.appendChild(botones);
+        lista.appendChild(li);
+    });
+}
+
+function cambiarEstado(id) {
+    const actividad = actividades.find(a => a.id === id);
+
+    if (!actividad) return;
+
+    actividad.completada = !actividad.completada;
+
+    guardarDatos();
+    actualizarListaActividades();
+    mostrarNotificaciones();
+}
+
+function eliminarActividad(id) {
+    if (!confirm("¿Deseas eliminar esta actividad?")) return;
+
+    actividades = actividades.filter(a => a.id !== id);
+
+    guardarDatos();
+    actualizarListaActividades();
+    mostrarNotificaciones();
+}
+function mostrarNotificaciones() {
+    const lista = document.getElementById("listaNotificaciones");
+    lista.innerHTML = "";
+
+    const hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);
+
+    const pendientes = actividades.filter(a =>
+        !a.completada &&
+        a.tipo !== "Trabajos del aula" &&
+        a.recordatorio
+    );
+
+    pendientes.sort((a, b) =>
+        a.recordatorio.localeCompare(b.recordatorio)
+    );
+
+    if (pendientes.length === 0) {
+        const li = document.createElement("li");
+        li.textContent = "No tienes recordatorios pendientes.";
+        lista.appendChild(li);
+    }
+
+    pendientes.forEach(a => {
+        const fecha = new Date(a.recordatorio + "T00:00:00");
+        const diferencia = Math.round(
+            (fecha - hoy) / 86400000
+        );
+
+        const li = document.createElement("li");
+        li.className = "actividad";
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = "🔔 " + a.nombre;
+        li.appendChild(titulo);
+
+        const materia = document.createElement("p");
+        materia.textContent = "Materia: " + a.materia;
+        li.appendChild(materia);
+
+        const recordatorio = document.createElement("p");
+        recordatorio.textContent =
+            "Fecha de recordatorio: " +
+            formatearFecha(a.recordatorio);
+        li.appendChild(recordatorio);
+
+        const entrega = document.createElement("p");
+        entrega.textContent =
+            "Fecha de entrega: " +
+            formatearFecha(a.entrega);
+        li.appendChild(entrega);
+
+        const estado = document.createElement("p");
+
+        if (diferencia < 0) {
+            estado.textContent = "⚠️ La fecha del recordatorio ya pasó.";
+        } else if (diferencia === 0) {
+            estado.textContent = "📌 Tu recordatorio es para hoy.";
+        } else {
+            estado.textContent =
+                "⏳ Faltan " + diferencia +
+                " día(s) para tu recordatorio.";
+        }
+
+        li.appendChild(estado);
+        lista.appendChild(li);
+    });
+
+    mostrar("notificaciones");
+}
+
+function mostrarBusqueda() {
+    document.getElementById("buscarTexto").value = "";
+    buscarActividad();
+    mostrar("busqueda");
+}
+
+function buscarActividad() {
+    const texto = document.getElementById("buscarTexto")
+        .value.toLowerCase().trim();
+
+    const lista = document.getElementById("resultadosBusqueda");
+    lista.innerHTML = "";
+
+    const encontradas = actividades.filter(a =>
+        a.nombre.toLowerCase().includes(texto) ||
+        a.materia.toLowerCase().includes(texto) ||
+        a.tipo.toLowerCase().includes(texto) ||
+        (a.descripcion || "").toLowerCase().includes(texto)
+    );
+
+    if (encontradas.length === 0) {
+        const li = document.createElement("li");
+        li.textContent = "No se encontraron actividades.";
+        lista.appendChild(li);
+        return;
+    }
+
+    encontradas.forEach(a => {
+        const li = document.createElement("li");
+        li.className = "actividad";
+
+        const titulo = document.createElement("strong");
+        titulo.textContent = a.nombre;
+        li.appendChild(titulo);
+
+        const materia = document.createElement("p");
+        materia.textContent = "Materia: " + a.materia;
+        li.appendChild(materia);
+
+        const tipo = document.createElement("p");
+        tipo.textContent = "Tipo: " + a.tipo;
+        li.appendChild(tipo);
+
+        if (a.tipo === "Trabajos del aula") {
+            const fecha = document.createElement("p");
+            fecha.textContent =
+                "Fecha de realización: " +
+                formatearFecha(a.fechaRealizacion);
+            li.appendChild(fecha);
+        } else {
+            const subida = document.createElement("p");
+            subida.textContent =
+                "Fecha de subida: " + formatearFecha(a.fechaSubida);
+
+            const recordatorio = document.createElement("p");
+            recordatorio.textContent =
+                "Recordatorio: " + formatearFecha(a.recordatorio);
+
+            const entrega = document.createElement("p");
+            entrega.textContent =
+                "Fecha de entrega: " + formatearFecha(a.entrega);
+
+            li.appendChild(subida);
+            li.appendChild(recordatorio);
+            li.appendChild(entrega);
+        }
+
+        lista.appendChild(li);
+    });
+}
+
+function volverInicio() {
+    mostrar("inicio");
+}
+
+function volverMaterias() {
+    mostrar("materias");
+}
+
+function cambiarTema() {
+    document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+        "temaOscuro",
+        document.body.classList.contains("dark")
+    );
+}
+
+function cerrarSesion() {
+    if (!confirm("¿Deseas cerrar sesión?")) return;
+
+    usuario = null;
+    localStorage.removeItem("usuarioEscolar");
+
+    document.getElementById("nombreUsuario").value = "";
+    document.getElementById("numeroControl").value = "";
+    document.getElementById("telefono").value = "";
+    document.getElementById("correo").value = "";
+    document.getElementById("semestre").value = "";
+    document.getElementById("grupo").value = "";
+    document.getElementById("carrera").value = "";
+
+    document.querySelectorAll('input[name="genero"]')
+        .forEach(radio => radio.checked = false);
+
+    mostrar("registro");
+}
+
+window.onload = function() {
+    if (localStorage.getItem("temaOscuro") === "true") {
+        document.body.classList.add("dark");
+    }
+
+    iniciarAplicacion();
+};
+
+</script>
+
+</body>
+</html>
