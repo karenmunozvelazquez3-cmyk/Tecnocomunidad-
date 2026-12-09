@@ -1,0 +1,21 @@
+{
+  "name": "TecnoComunidad",
+  "short_name": "TecnoComunidad",
+  "description": "Organiza tus actividades escolares",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#e3f2fd",
+  "theme_color": "#1976d2",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
